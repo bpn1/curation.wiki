@@ -1,1 +1,1 @@
-Welcome to the curation wiki!
+# Welcome to the Curation wiki!
