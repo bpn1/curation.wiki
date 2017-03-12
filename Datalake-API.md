@@ -1,56 +1,75 @@
-**Title**
-----
-  <_Additional information about your API call. Try to use verbs that match both request type (fetching vs modifying) and plurality (one vs multiple)._>
+API supports Version and Subject right now
 
-* **URL**
+# Subject
+* **URL**: /api/subjects
 
-  <_The URL Structure (path only, no root url)_>
+  * **METHOD**: GET
 
-* **Method:**
-  
-  <_The request type_>
+      Returns "all" subjects.
+    * *Params*
+      * **count**: the number of subjects returned. Default: 20
+      * **name**: Exact name of the entities
+      * **aliases**: **Does not work** probably some restriction in Cassandra
+      * **category**: **Does not work** probably some restriction in Cassandra
+      * **properties**: One exact value of a property
+      * **relations**: **Does not work** probably some restriction in Cassandra
+    
 
-  `GET` | `POST` | `DELETE` | `PUT`
-  
-*  **URL Params**
+  * **METHOD**: POST
 
-   <_If URL params exist, specify them in accordance with name mentioned in URL section. Separate into optional and required. Document data constraints._> 
+      Create subject by supplying a body with needed fields.
+      UUID is generated automatically.
+      All not specified fields are null by default.
 
-   **Required:**
+* **URL**: /api/subjects/:id
+
+  `id=[string representing a uuid]`
+
+  * **METHOD**: GET
+
+    Returns subject specified by id.
+
+  * **METHOD**: PUT
+
+      Updates subject in database.
+      Body should contain fields and values to update.
+      eg: `{field1: updatedvalue}`
+
+  * **METHOD**: DELETE
+
+    Deletes the subject with given id.
+
+# Version
+* **URL**: /api/versions
+
+  * **METHOD**: GET
+
+      Returns "all" versions.
+    * *Params*
+      * **count**: the number of versions returned. Default: 20
+      * **program**: Exact name of the program
+      * **datasources**: One exact item inside the datasources list
  
-   `id=[integer]`
+  * **METHOD**: POST
 
-   **Optional:**
- 
-   `photo_id=[alphanumeric]`
+      Create version by supplying a body with needed fields.
+      UUID is generated automatically.
+      All not specified fields are null by default.
 
-* **Data Params**
+* **URL**: /api/versions/:version
 
-  <_If making a post request, what should the body payload look like? URL Params rules apply here too._>
+  `id=[string representing a timeuuid]`
 
-* **Success Response:**
-  
-  <_What should the status code be on success and is there any returned data? This is useful when people need to to know what their callbacks should expect!_>
+  * **METHOD**: GET
 
-  * **Code:** 200 <br />
-    **Content:** `{ id : 12 }`
- 
-* **Error Response:**
+    Returns versions specified by version.
 
-  <_Most endpoints will have many ways they can fail. From unauthorized access, to wrongful parameters etc. All of those should be liste d here. It might seem repetitive, but it helps prevent assumptions from being made where they should be._>
+  * **METHOD**: PUT
 
-  * **Code:** 401 UNAUTHORIZED <br />
-    **Content:** `{ error : "Log in" }`
+      Updates version in database.
+      Body should contain fields and values to update.
+      eg: `{field1: updatedvalue}`
 
-  OR
+  * **METHOD**: DELETE
 
-  * **Code:** 422 UNPROCESSABLE ENTRY <br />
-    **Content:** `{ error : "Email Invalid" }`
-
-* **Sample Call:**
-
-  <_Just a sample call to your endpoint in a runnable format ($.ajax call or a curl request) - this makes life easier and more predictable._> 
-
-* **Notes:**
-
-  <_This is where all uncertainties, commentary, discussion etc. can go. I recommend timestamping and identifying oneself when leaving comments here._> 
+    Deletes the version with given version.
