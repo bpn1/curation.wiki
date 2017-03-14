@@ -10,7 +10,7 @@ API supports Version and Subject right now
       * **count**: the number of subjects returned. Default: 20
       * **name**: Exact name of the entities
       * **aliases**: **Does not work** probably some restriction in Cassandra
-      * **category**: **Does not work** probably some restriction in Cassandra
+      * **category**: Exact category
       * **properties**: One exact value of a property
       * **relations**: **Does not work** probably some restriction in Cassandra
     
