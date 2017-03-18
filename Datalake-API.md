@@ -8,6 +8,7 @@ To paginate add `next` as GET param. The `next` param should come from the clien
 
 For more information look at the [express-cassandra doc](http://express-cassandra.readthedocs.io/en/latest/find/#find-token-based-pagination).
 
+# Subject
 * **URL**: /api/subjects
 
   * **METHOD**: GET
