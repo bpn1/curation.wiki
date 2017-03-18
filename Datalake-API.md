@@ -2,12 +2,13 @@ API supports Version and Subject right now
 
 # Pagination
 
+Works with token based pagination.
+
 To paginate add _next_ as GET param. The _next_ param should come from the client and should be the last fetched element. Together with count, this returns the next _count_ entries after _next_.
 
-# Subject
-* **URL**: /api/subjects
+For more information look at the 
 
-  * **METHOD**: GET
+[express-cassandra doc](http://express-cassandra.readthedocs.io/en/latest/find/#find-token-based-pagination)*: GET
 
       Returns "all" subjects.
     * *Params*
