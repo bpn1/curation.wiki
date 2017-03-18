@@ -1,5 +1,9 @@
 API supports Version and Subject right now
 
+# Pagination
+
+To paginate add _next_ as GET param. The _next_ param should come from the client and should be the last fetched element. Together with count, this returns the next _count_ entries after _next_.
+
 # Subject
 * **URL**: /api/subjects
 
