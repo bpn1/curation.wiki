@@ -7,7 +7,7 @@ To load the contents of a new Cassandra table into the Curation API, follow thes
 * Choose an API route, add it to a new `app.use` call at the bottom of `src/server.js`, containing a `modelRouter` call with the correct keyspace models, model name and query config, e.g.:
     app.use('/api/subjects', modelRouter(datalakeModels, 'Subject', subjectsQueryConfig));
 
-As a reference for the structure of these files refer to the other files in the corresponding directories.
+As a reference for the file structure refer to the other files in the corresponding directories.
 
 To query the newly created API endpoint in the Curation frontend, do the following:
 * Add a new duck to `src/ducks`, which contains the actions querying the chosen API route and the reducers that store this data
