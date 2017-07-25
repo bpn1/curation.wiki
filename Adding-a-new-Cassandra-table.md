@@ -13,4 +13,4 @@ To query the newly created API endpoint in the Curation frontend, do the followi
 * Add a new duck to `src/ducks`, which contains the actions querying the chosen API route and the reducers that store this data
 * Add this duck's reducer to `src/ducks/reducers.js` (also import it at the top)
 * Connect to the corresponding Redux store at the bottom of a React component by using the `connect()` and `bindActionCreators()` calls from `react-redux`
-* Use the data from `this.props` inside the component
+* Use the data from `this.props` inside the component (maybe check for changes inside `componentWillReceiveProps()` if necessary)
