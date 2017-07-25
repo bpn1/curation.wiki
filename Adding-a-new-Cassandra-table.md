@@ -3,7 +3,7 @@ To load the contents of a new Cassandra table into the Curation API, follow thes
 * Add a new query config containing the fields as lists by field type to `src/api/queryConfigs` (can be reused if the new table has the same structure as a previous table)
 * Add a new model file containing the fields, primary key and table name to `src/api/models`
 * Add the model's name, source path and table name to the schema config of the corresponding keyspace in `src/api/schemaConfigs/<KEYSPACE_NAME>Config.js`
-* Import the new query config (if any) at the top of `src/server.js`
+* Import the new query config (if any) at the top of `src/server.js` (also import new keyspace and keyspace schema configs if created)
 * Choose an API route, add it to a new `app.use` call at the bottom of `src/server.js`, containing a `modelRouter` call with the correct keyspace models, model name and query config, e.g.:
     app.use('/api/subjects', modelRouter(datalakeModels, 'Subject', subjectsQueryConfig));
 
