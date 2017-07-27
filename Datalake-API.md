@@ -8,6 +8,33 @@ To paginate add `next` as GET param. The `next` param should come from the clien
 
 For more information look at the [express-cassandra doc](http://express-cassandra.readthedocs.io/en/latest/find/#find-token-based-pagination).
 
+# Params
+Every routes params can be configured with queryConfig:
+normal: single value
+list: Lists, filtered with contains
+map: Maps, filtered with contains on key
+like: For prefix queries using Custom Index (SASI)
+uniqueKey: Partition key or primary key
+custom_params: Custom params with name and selected columns, only fetches selected columns
+
+```
+const queryConfig = {
+  normal: ['master', 'datasource', 'id', 'category', 'name'],
+  lists: ['aliases'],
+  maps: ['properties', 'relations'],
+  like: ['name'],
+  uniqueKey: 'master',
+  custom_params: [
+    {
+      name: 'noHistory',
+      options: {
+        select: ['master', 'id', 'datasource', 'name', 'aliases', 'category', 'properties', 'relations']
+      }
+    }
+  ]
+};
+```
+
 # Subject
 * **URL**: /api/subjects
 
@@ -16,13 +43,15 @@ For more information look at the [express-cassandra doc](http://express-cassandr
       Returns "all" subjects.
 
     * *Params*
-      * **count**: the number of subjects returned. Default: 20
-      * **name**: Exact name of the entities
+      * **id**: Single or comma seperated list of UUIDs
+      * **master**: Master UUID
+      * **count**: the number of subjects returned. Default: 50
+      * **name**: Prefix of name of the entities
       * **aliases**: **Does not work** probably some restriction in Cassandra
       * **category**: Exact category
       * **properties**: One exact value of a property
       * **relations**: **Does not work** probably some restriction in Cassandra
-    
+      * **noHistory**: Only fetches attributes and not "_history" columns
 
   * **METHOD**: POST
 
